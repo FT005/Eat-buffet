@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EAT BUFFET</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+    }
+
+    body {
+        background-color: #fefefe;
+        color: #333;
+    }
+
+    /* Navbar */
+    nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background: #ff7043;
+        padding: 15px 0;
+        text-align: center;
+        font-size: 24px;
+        font-weight: bold;
+        color: white;
+        z-index: 1000;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    /* Section styling */
+    section {
+        padding: 100px 20px 50px;
+    }
+
+    /* Food Images */
+    .food-gallery {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+    }
+
+    .food-gallery img {
+        width: 300px;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 10px;
+        transition: transform 0.3s ease;
+    }
+
+    .food-gallery img:hover {
+        transform: scale(1.05);
+    }
+
+    /* Buffet description */
+    .buffet-info {
+        text-align: center;
+        max-width: 700px;
+        margin: auto;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 1s ease;
+    }
+
+    .buffet-info.show {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* Contact Form Section */
+    .contact-section {
+        background: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836') no-repeat center/cover;
+        padding: 80px 20px;
+        display: flex;
+        justify-content: flex-end;
+    }
+
+    .contact-card {
+        background: rgba(255, 255, 255, 0.9);
+        padding: 20px;
+        border-radius: 10px;
+        width: 350px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        margin-right: 30px;
+    }
+
+    .contact-card h2 {
+        margin-bottom: 15px;
+        color: #ff7043;
+    }
+
+    .contact-card input, 
+    .contact-card textarea {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+
+    .contact-card textarea {
+        height: 120px;
+        resize: none;
+    }
+
+    .contact-card button {
+        background: #ff7043;
+        color: white;
+        padding: 10px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    /* Map Section */
+    iframe {
+        width: 100%;
+        height: 300px;
+        border: none;
+    }
+    .map-section h3 {
+    color: #284b63;
+    margin-bottom: 10px;
+  }
+  .map-section {
+        text-align: center;
+        margin-top: 40px;
+    }
+    /*footer*/
+    footer {
+            background-color: #353535;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            bottom: 0;
+            width: 100%;
+        }
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>EAT BUFFET</nav>
+
+<!-- Food Pictures -->
+<section id="gallery">
+    <h2 style="text-align:center; margin-bottom:20px;">Our Delicious Spread</h2>
+    <div class="food-gallery">
+        <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092" alt="Food 1">
+        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c" alt="Food 2">
+        <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2" alt="Food 3">
+    </div>
+</section>
+
+<!-- Buffet Info -->
+<section>
+    <div class="buffet-info" id="buffetInfo">
+        <h2 style="margin-bottom: 5px;">About Our Buffet</h2>
+        <p>Step into a world of flavors with our lavish buffet spread. From mouth-watering starters to indulgent desserts, every dish is prepared with love, using the finest ingredients. Whether you’re here for a family gathering, a special celebration, or just to treat yourself, our buffet promises something delightful for every palate.</p>
+    </div>
+</section>
+
+<!-- Contact Form -->
+<section class="contact-section">
+    <div class="contact-card">
+        <h2>Ask Your Queries</h2>
+        <input type="text" placeholder="Your Name">
+        <input type="text" placeholder="Contact Number">
+        <textarea placeholder="Your Questions"></textarea>
+        <div style="text-align: center;">
+        <button type="submit" class="btn btn-primary">Submit</button>
+        </div>
+    </div>
+</section>
+
+<!-- Map -->
+<section>
+  <h3 style="text-align:center; margin-bottom: 5px;">Find Us Here</h3>
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.174874823!2d-122.41941508468114!3d37.77492927975982!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8085809c5e3f6eeb%3A0x8085809c5e3f6eeb!2sBuffet%20Restaurant!5e0!3m2!1sen!2sus!4v1618888888888"></iframe>
+</section>
+<!--footer-->
+<footer>
+  <p>&copy; 2025 EAT BUFFET. All rights reserved.</p>
+</footer>
+
+<script>
+    // Animation on scroll
+    window.addEventListener('scroll', function() {
+        let buffetInfo = document.getElementById('buffetInfo');
+        let position = buffetInfo.getBoundingClientRect().top;
+        let screenPosition = window.innerHeight / 1.2;
+
+        if(position < screenPosition){
+            buffetInfo.classList.add('show');
+        }
+    });
+</script>
+
+</body>
+</html>
